@@ -15,3 +15,11 @@ class UserRead(SQLModel):
     last_name: str
     username: str
     address: str
+
+class UserLogin(SQLModel):
+    # to do ?
+    username: str
+    password: str
+
+# to do
+# classUserUpdate(SQLModel):
