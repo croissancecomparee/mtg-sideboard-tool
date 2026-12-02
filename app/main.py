@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.core.database import create_db_and_tables
+from app.routes.user import router as user_router
+
 from src.config_loader import load_formats_config
 from src.parser import parse_decklist_text
 from src.generator import generate_sideboard_matrix
@@ -10,6 +13,12 @@ app = FastAPI(title="MTG Sideboard Matrix Generator", description="API pour gén
 class GenerateRequest(BaseModel):
     decklist: str
     format: str
+
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
+
+app.include_router(user_router)
 
 @app.get("/")
 def home():
