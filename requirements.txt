@@ -5,3 +5,4 @@ argparse
 json
 pytest
 httpx2
+sqlmodel
