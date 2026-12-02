@@ -18,3 +18,11 @@ def register_user(
 
     # to do
     # hachage du mot de passe
+
+    user = User(
+        email=user_data.email,
+        username=user_data.username,
+        hashed_password="hash_to_generate",
+    )
+
+    return user_repository.create_user(session, user)
