@@ -2,7 +2,7 @@ from sqlmodel import SQLModel
 
 class UserCreate(SQLModel):
     email: str
-    firstname: str
+    first_name: str
     last_name: str
     username: str
     address: str
@@ -17,9 +17,11 @@ class UserRead(SQLModel):
     address: str
 
 class UserLogin(SQLModel):
-    # to do ?
     username: str
     password: str
 
-# to do
-# classUserUpdate(SQLModel):
+class UserUpdate(SQLModel):
+    first_name: str | None = None
+    last_name: str | None = None
+    username: str | None = None
+    address: str | None = None

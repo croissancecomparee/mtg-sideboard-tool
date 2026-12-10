@@ -6,4 +6,6 @@ json
 pytest
 httpx2
 sqlmodel
+sqlalchemy
 pwdlib
+email-validator

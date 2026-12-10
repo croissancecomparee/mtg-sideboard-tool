@@ -8,7 +8,10 @@ from app.repositories import user_repository
 def prepare_user(user_data):
     user = User(
         email=user_data.email,
+        first_name=user_data.first_name,
+        last_name=user_data.last_name,
         username=user_data.username,
+        address=user_data.address,
         hashed_password=hash_password(user_data.password)
     )
 
@@ -26,13 +29,6 @@ def register_user(
     if existing_user:
         raise ValueError("Email already registered")
 
-    # to do
-    # hachage du mot de passe
-
-    user = User(
-        email=user_data.email,
-        username=user_data.username,
-        hashed_password="hash_to_generate",
-    )
+    user = prepare_user(user_data=user_data)
 
     return user_repository.create_user(session, user)
