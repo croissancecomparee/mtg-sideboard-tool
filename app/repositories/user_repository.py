@@ -6,6 +6,10 @@ def get_user_by_email(session: Session, email:str):
 
     return session.exec(statement).first()
 
+def get_user_by_id(session: Session, user_id: int):
+    return session.get(User, user_id)
+
+
 def create_user(session: Session, user: User):
     session.add(user)
     session.commit()

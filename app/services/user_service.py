@@ -1,8 +1,18 @@
 from sqlmodel import Session
 
+from app.core.security import hash_password
 from app.models.user import User
 from app.schemas.user import UserCreate
 from app.repositories import user_repository
+
+def prepare_user(user_data):
+    user = User(
+        email=user_data.email,
+        username=user_data.username,
+        hashed_password=hash_password(user_data.password)
+    )
+
+    return user
 
 def register_user(
     session: Session,
