@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from app.core.database import create_db_and_tables
@@ -34,6 +34,12 @@ def generate(request: GenerateRequest):
     deck = parse_decklist_text(request.decklist)
     print("deck type", type(deck))
 
-    matrix = generate_sideboard_matrix(deck, request.format)
+    try:
+        matrix = generate_sideboard_matrix(deck, request.format)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
     print("matrix type", type(matrix))
     return matrix.fillna("").to_dict(orient="records")
