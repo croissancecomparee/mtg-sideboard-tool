@@ -30,7 +30,10 @@ def get_formats():
 
 @app.post("/generate")
 def generate(request: GenerateRequest):
+    print("inside generator", request)
     deck = parse_decklist_text(request.decklist)
+    print("deck type", type(deck))
 
     matrix = generate_sideboard_matrix(deck, request.format)
+    print("matrix type", type(matrix))
     return matrix.fillna("").to_dict(orient="records")

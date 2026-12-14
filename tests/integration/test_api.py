@@ -57,6 +57,7 @@ def test_generate_invalid_format():
     2 Surgical Extraction
     """
 
-    reponse = client.post("/generate", data={"decklist": decklist, "format": "invalid_format"})
+    response = client.post("/generate", data={"decklist": decklist, "format": "invalid_format"})
+    print("response", response)
 
-    assert reponse.status_code == 400
+    assert response.status_code == 400
