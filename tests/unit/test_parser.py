@@ -11,14 +11,16 @@ def test_parse_decklist():
     2 Surgical Extraction
     """
 
-    deck = parse_decklist(decklist)
+    deck = parse_decklist_text(decklist)
 
-    assert len(deck.mainboard) == 3
-    assert len(deck.sideboard) == 2
+    assert len(deck["mainboard"]) == 3
+    assert len(deck["sideboard"]) == 2
 
-    assert deck.mainboard[0].name == {"name": "Fatal Push", "quantity": 4}
+    assert deck["mainboard"][0]["name"] == "Fatal Push"
+    assert deck["mainboard"][0]["quantity"] == 4
 
-    assert deck.sideboard[0].name == {"name": "Toxic Deluge", "quantity": 2}
+    assert deck["sideboard"][0]["name"] == "Toxic Deluge"
+    assert deck["sideboard"][0]["quantity"] == 2
 
 def test_parse_decklist_without_colon():
     decklist = """

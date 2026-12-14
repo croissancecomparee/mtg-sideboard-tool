@@ -24,5 +24,14 @@
         "Reanimator",
         "Storm",
         "Death & Taxes"
+    ],
+    "standard": [
+        "Jeskai Control",
+        "Izzet Control",
+        "Dimir Control",
+        "Izzet aggro",
+        "Mono Green Landfall",
+        "Rakdos aggro",
+        "Jund sacrifice"
     ]
 }

@@ -2,7 +2,10 @@ pandas
 openpyxl
 pathlib
 argparse
-json
+#json
 pytest
-httpx2
+#httpx2
 sqlmodel
+sqlalchemy
+pwdlib
+email-validator
