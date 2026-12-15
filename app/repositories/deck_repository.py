@@ -26,3 +26,17 @@ def create_deck(session: Session, deck: Deck):
     session.refresh(deck)
 
     return deck
+
+def update_deck(session: Session, deck: Deck, update_data: dict):
+    for key, value in update_data.items():
+        setattr(deck, key, value)
+
+    session.add(deck)
+    session.commit()
+    session.refresh(deck)
+
+    return deck
+
+def delete_deck(session: Session, deck: Deck):
+    session.delete(deck)
+    session.commit()
