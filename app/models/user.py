@@ -13,3 +13,10 @@ class User(SQLModel, table=True):
     username: str
     address: str
     hashed_password: str
+
+    decks: list["Deck"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={
+            "cascade": "all, delete-orphan"
+        }
+    )

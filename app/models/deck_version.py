@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from typing import Optional
 
+from sqlalchemy import UniqueConstraint
 from sqlmodel import SQLModel, Field, Relationship
 
 class DeckVersion(SQLModel, table=True):
@@ -39,7 +40,7 @@ class DeckVersion(SQLModel, table=True):
     __table_args__ = (
         # Une seule version 1, 2, 3... par deck
         # (combinaison deck_id + version_number unique)
-        __import__("sqlalchemy").UniqueConstraint(
+            UniqueConstraint(
             "deck_id",
             "version_number",
             name="uq_deck_version_number"

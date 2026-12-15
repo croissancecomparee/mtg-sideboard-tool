@@ -14,6 +14,10 @@ class Deck(SQLModel, table=True):
         ondelete="CASCADE"
     )
 
+    user: Optional["User"] = Relationship(
+        back_populates="decks"
+    )
+
     name: str = Field(index=True)
 
     # Identifiant du format provenant du JSON
